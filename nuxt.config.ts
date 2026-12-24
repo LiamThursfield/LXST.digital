@@ -5,14 +5,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
     srcDir: 'app',
-    modules: [
-        '@nuxt/eslint',
-        '@nuxt/fonts',
-        '@nuxt/icon',
-        '@nuxt/image',
-        '@nuxtjs/color-mode',
-        'shadcn-nuxt'
-    ],
+    modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', 'shadcn-nuxt'],
 
     vite: {
         plugins: [tailwindcss()]
@@ -45,14 +38,6 @@ export default defineNuxtConfig({
         runtimeConfig: { public: { lxstRecordPageViews: false } }
     },
 
-    colorMode: {
-        // Follow the OS by default; dark is the brand default when it can't be detected
-        preference: 'system',
-        fallback: 'dark',
-        // Toggle `.dark` on <html>, matching the `dark` variant in tailwind.css
-        classSuffix: ''
-    },
-
     fonts: {
         families: [
             { name: 'Space Grotesk', provider: 'google', weights: [400, 500, 700] },
@@ -80,7 +65,9 @@ export default defineNuxtConfig({
     app: {
         head: {
             htmlAttrs: {
-                lang: 'en'
+                lang: 'en',
+                // The site is always dark; this selects the dark tokens in tailwind.css
+                class: 'dark'
             },
             title: 'LXST.digital | Digital Product Agency',
             meta: [

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import Container from '~/components/project/utilities/Container.vue';
-import ThemeToggle from '~/components/project/theme/ThemeToggle.vue';
 import Wordmark from '~/components/project/logos/Wordmark.vue';
 import type { LinkWithLabel } from '~/components/project/types';
 
@@ -25,9 +24,9 @@ defineProps<{
                 <Wordmark />
             </NuxtLink>
 
-            <!-- Phones: logo and toggle share the top row, links and CTA drop below -->
+            <!-- Phones: logo on the top row, links and CTA drop below -->
             <div
-                class="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-base md:order-none md:ml-auto md:w-auto md:gap-x-7"
+                class="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-base md:ml-auto md:w-auto md:gap-x-7"
             >
                 <!-- NuxtLink sets aria-current="page" on the exact match -->
                 <NuxtLink
@@ -47,8 +46,6 @@ defineProps<{
                     <NuxtLink :to="cta.href">{{ cta.label }}</NuxtLink>
                 </Button>
             </div>
-
-            <ThemeToggle class="-mr-3 ml-auto md:-ml-6" />
         </Container>
     </header>
 </template>

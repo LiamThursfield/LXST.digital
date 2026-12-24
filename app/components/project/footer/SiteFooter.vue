@@ -25,11 +25,12 @@ const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
 
             <nav aria-labelledby="footer-sitemap" class="flex flex-col gap-1.5 text-base">
                 <MonoLabel id="footer-sitemap" class="mb-1.5" tone="subtle">sitemap</MonoLabel>
+                <!-- NuxtLink sets aria-current="page" on the exact match -->
                 <NuxtLink
                     v-for="link in sitemapLinks"
                     :key="link.href"
                     :to="link.href"
-                    class="self-start py-1 transition-colors duration-200 ease-out hover:text-highlight"
+                    class="self-start py-1 transition-colors duration-200 ease-out hover:text-highlight aria-[current=page]:text-highlight aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-6"
                 >
                     {{ link.label }}
                 </NuxtLink>
